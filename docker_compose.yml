@@ -1,0 +1,20 @@
+services:
+  postgres_source:
+    image: postgres:latest
+    container_name: postgres_source
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: legacy_db
+    ports:
+      - "5431:5432"
+
+  postgres_target:
+    image: postgres:latest
+    container_name: postgres_target
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: modern_db
+    ports:
+      - "5432:5432"

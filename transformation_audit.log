@@ -1,0 +1,20 @@
+--- TRANSFORMATION AUDIT START ---
+2026-03-22 23:26:15,157 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:16,622 - INFO - Raw AI Response for first_name: split_part(student_blob, ' | ', 1)
+2026-03-22 23:26:16,622 - INFO - Mapped first_name -> split_part(student_blob, ' | ', 1)
+2026-03-22 23:26:22,805 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:24,145 - INFO - Raw AI Response for last_name: split_part(student_blob, ' | ', 2)
+2026-03-22 23:26:24,146 - INFO - Mapped last_name -> split_part(student_blob, ' | ', 2)
+2026-03-22 23:26:30,533 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:31,881 - INFO - Raw AI Response for email_id: split_part(student_blob, ' | ', 2)
+2026-03-22 23:26:31,881 - INFO - Mapped email_id -> split_part(student_blob, ' | ', 2)
+2026-03-22 23:26:38,626 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:40,120 - INFO - Raw AI Response for department: split_part(academic_blob, ' - ', 2)
+2026-03-22 23:26:40,120 - INFO - Mapped department -> split_part(academic_blob, ' - ', 2)
+2026-03-22 23:26:46,660 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:48,136 - INFO - Raw AI Response for roll_no: split_part(academic_blob, ' - ', 2)
+2026-03-22 23:26:48,137 - INFO - Mapped roll_no -> split_part(academic_blob, ' - ', 2)
+2026-03-22 23:26:54,516 - INFO - HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2026-03-22 23:26:56,396 - INFO - Raw AI Response for semester: split_part(academic_blob, ' - ', 3)
+2026-03-22 23:26:56,397 - INFO - Mapped semester -> split_part(academic_blob, ' - ', 3)
+2026-03-22 23:26:56,555 - INFO - Final Query: SELECT split_part(student_blob, ' | ', 1) AS first_name, split_part(student_blob, ' | ', 2) AS last_name, split_part(student_blob, ' | ', 2) AS email_id, split_part(academic_blob, ' - ', 2) AS department, split_part(academic_blob, ' - ', 2) AS roll_no, split_part(academic_blob, ' - ', 3) AS semester FROM universal_stage;
